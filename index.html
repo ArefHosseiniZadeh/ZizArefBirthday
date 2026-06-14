@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🐟 Birthday Invitation – We Fish You'd Join Us! 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b3b5f 0%, #1b5a7a 100%);
+            font-family: 'Segoe UI', 'Quicksand', 'Poppins', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* underwater bubble pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 40%, rgba(255,255,200,0.12) 2%, transparent 2.5%);
+            background-size: 35px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main invitation card */
+        .invitation-card {
+            background: rgba(255, 248, 225, 0.97);
+            backdrop-filter: blur(2px);
+            border-radius: 70px 70px 70px 40px;
+            max-width: 650px;
+            width: 100%;
+            padding: 1.8rem 1.5rem 2.2rem;
+            box-shadow: 0 35px 50px rgba(0, 0, 0, 0.3), inset 0 1px 4px rgba(255,255,200,0.8);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            border: 1px solid rgba(255,215,150,0.9);
+        }
+
+        /* headline: two lines, centered, fish at ends */
+        .headline {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        .line1, .line2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 5px 0;
+        }
+        .line-text {
+            font-size: 2.3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f5a65b, #e67431);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 3px 3px 12px rgba(0,0,0,0.1);
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+        .fish-end {
+            font-size: 2.3rem;
+            display: inline-block;
+            filter: drop-shadow(2px 2px 6px rgba(0,0,0,0.2));
+            animation: gentleSwim 2s infinite ease-in-out;
+        }
+        @keyframes gentleSwim {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(3deg); }
+        }
+
+        @media (max-width: 550px) {
+            .line-text {
+                font-size: 1.6rem;
+                white-space: normal;
+            }
+            .fish-end {
+                font-size: 1.7rem;
+            }
+            .line1, .line2 {
+                gap: 6px;
+            }
+        }
+        @media (max-width: 430px) {
+            .line-text {
+                font-size: 1.35rem;
+            }
+            .fish-end {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* details section - all unbold, same font */
+        .details {
+            background: #fff5e6;
+            border-radius: 60px;
+            padding: 1.2rem 1.5rem;
+            margin: 20px 0 20px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1), inset 0 1px 0 #fff9e0;
+        }
+        .detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+        .detail-emoji {
+            background: #ffd966;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        .detail-text {
+            background: white;
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2c4e6b;
+            box-shadow: inset 0 0 0 1px #ffe0aa, 0 2px 6px rgba(0,0,0,0.05);
+            flex: 1;
+            text-align: left;
+            word-break: break-word;
+        }
+        .detail-text strong, .detail-text b {
+            font-weight: 500;
+        }
+        @media (max-width: 550px) {
+            .detail-emoji {
+                width: 44px;
+                height: 44px;
+                font-size: 1.4rem;
+            }
+            .detail-text {
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+            }
+            .detail-row {
+                gap: 12px;
+            }
+        }
+
+        /* cake + candles */
+        .cake-area {
+            margin: 20px 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .cake-card {
+            background: #fbe4c2;
+            padding: 12px 20px;
+            border-radius: 60px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .cake-emoji {
+            font-size: 3.5rem;
+            filter: drop-shadow(2px 6px 8px rgba(0,0,0,0.2));
+        }
+        .candles {
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            margin-top: 5px;
+            animation: flicker 1.2s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { opacity: 0.7; text-shadow: 0 0 2px orange; }
+            100% { opacity: 1; text-shadow: 0 0 10px #ffb347; }
+        }
+        .make-fish-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c2571a;
+            background: #fff0dd;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 8px;
+        }
+        @media (max-width: 480px) {
+            .cake-emoji {
+                font-size: 2.8rem;
+            }
+            .candles {
+                font-size: 1.4rem;
+            }
+            .make-fish-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* RSVP line */
+        .rsvp-line {
+            background: #ffe0b5;
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #aa551e;
+            display: inline-block;
+            margin: 12px 0 10px;
+        }
+        @media (max-width: 450px) {
+            .rsvp-line {
+                font-size: 1rem;
+                padding: 8px 14px;
+            }
+        }
+
+        /* normal birthday note */
+        .birthday-note {
+            font-size: 1rem;
+            color: #3d2b2b;
+            background: rgba(255,245,225,0.9);
+            border-radius: 40px;
+            padding: 10px 16px;
+            margin-top: 18px;
+            font-weight: 500;
+        }
+
+        /* ---------- FLOATING FISH: 4 fish, always moving, plus flee on touch ---------- */
+        .swim-fish {
+            position: fixed;
+            pointer-events: auto;
+            z-index: 30;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.25));
+            cursor: pointer;
+            transition: left 0.4s cubic-bezier(0.2, 0.9, 0.6, 1.1), top 0.4s cubic-bezier(0.2, 0.9, 0.6, 1.1), transform 0.2s;
+            will-change: left, top;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .swim-fish.small { font-size: 1.5rem; }
+        .swim-fish.medium { font-size: 2rem; }
+        .swim-fish.large { font-size: 2.4rem; }
+        @media (max-width: 550px) {
+            .swim-fish.small { font-size: 1.3rem; }
+            .swim-fish.medium { font-size: 1.7rem; }
+            .swim-fish.large { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="fishSwarm"></div>
+
+    <div class="invitation-card">
+        <!-- HEADLINE -->
+        <div class="headline">
+            <div class="line1">
+                <span class="fish-end">🐟</span>
+                <span class="line-text">WE FISH YOU'D</span>
+                <span class="fish-end">🐟</span>
+            </div>
+            <div class="line2">
+                <span class="fish-end">🐠</span>
+                <span class="line-text">JOIN US</span>
+                <span class="fish-end">🐠</span>
+            </div>
+        </div>
+
+        <!-- DETAILS: three lines, unbold, third line with dress emoji -->
+        <div class="details">
+            <div class="detail-row">
+                <div class="detail-emoji">📅</div>
+                <div class="detail-text">Tuesday, 21st July — 5:30 PM</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-emoji">📍</div>
+                <div class="detail-text">SADAF 32 street, Apartment number 20</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-emoji">👗</div>
+                <div class="detail-text">No red, no cherry, no crimson today please!</div>
+            </div>
+        </div>
+
+        <!-- CAKE + CANDLES with centered "make a FISH!" -->
+        <div class="cake-area">
+            <div class="cake-card">
+                <div class="cake-emoji">🎂🧁</div>
+                <div class="candles">🕯️✨🕯️✨🕯️</div>
+                <div class="make-fish-text">make a FISH!</div>
+            </div>
+        </div>
+
+        <!-- RSVP line -->
+        <div class="rsvp-line">
+            🐡 Let me know if you'll swim by! 🐠
+        </div>
+
+        <!-- normal birthday note -->
+        <div class="birthday-note">
+            🎂 Hope to see you there! Bring your smile and your best wishes. 🎂
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const container = document.getElementById('fishSwarm');
+            if (!container) return;
+
+            const fishTypes = ['🐟', '🐠', '🐡'];
+            const sizeClasses = ['small', 'medium', 'large'];
+            const FISH_COUNT = 4;   // exactly 4 fish
+
+            let fishElements = [];
+
+            function randomRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            // get a random position within viewport
+            function getRandomFishPosition(fishElement) {
+                const margin = 20;
+                const fishWidth = fishElement.offsetWidth || 40;
+                const fishHeight = fishElement.offsetHeight || 40;
+                const maxLeft = window.innerWidth - fishWidth - margin;
+                const maxTop = window.innerHeight - fishHeight - margin;
+                const minLeft = margin;
+                const minTop = margin;
+                let left = randomRange(minLeft, maxLeft);
+                let top = randomRange(minTop, maxTop);
+                left = Math.min(maxLeft, Math.max(minLeft, left));
+                top = Math.min(maxTop, Math.max(minTop, top));
+                return { left, top };
+            }
+
+            // move a single fish to a new random position (smooth transition)
+            function moveFishContinuously(fish) {
+                if (!fish) return;
+                const newPos = getRandomFishPosition(fish);
+                fish.style.left = newPos.left + 'px';
+                fish.style.top = newPos.top + 'px';
+                // slight random rotation for liveliness
+                const randomRotate = Math.random() * 30 - 15;
+                fish.style.transform = `rotate(${randomRotate}deg)`;
+            }
+
+            // flee behavior on hover/touch (faster, more dramatic)
+            function fleeFish(fish) {
+                if (!fish) return;
+                const newPos = getRandomFishPosition(fish);
+                // override transition for quick escape
+                fish.style.transition = 'left 0.18s cubic-bezier(0.2, 0.9, 0.6, 1.1), top 0.18s cubic-bezier(0.2, 0.9, 0.6, 1.1), transform 0.1s';
+                fish.style.left = newPos.left + 'px';
+                fish.style.top = newPos.top + 'px';
+                const randomRotate = Math.random() * 40 - 20;
+                fish.style.transform = `rotate(${randomRotate}deg)`;
+                // restore normal transition after flee
+                setTimeout(() => {
+                    if (fish) fish.style.transition = 'left 0.4s cubic-bezier(0.2, 0.9, 0.6, 1.1), top 0.4s cubic-bezier(0.2, 0.9, 0.6, 1.1), transform 0.2s';
+                }, 200);
+            }
+
+            function createFish() {
+                for (let i = 0; i < FISH_COUNT; i++) {
+                    const fish = document.createElement('div');
+                    const randomFish = fishTypes[Math.floor(Math.random() * fishTypes.length)];
+                    const randomSize = sizeClasses[Math.floor(Math.random() * sizeClasses.length)];
+                    fish.className = `swim-fish ${randomSize}`;
+                    fish.textContent = randomFish;
+                    
+                    const initialPos = getRandomFishPosition(fish);
+                    fish.style.position = 'fixed';
+                    fish.style.left = initialPos.left + 'px';
+                    fish.style.top = initialPos.top + 'px';
+                    fish.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+                    
+                    // escape on mouse or touch
+                    const escapeHandler = (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        fleeFish(fish);
+                        return false;
+                    };
+                    fish.addEventListener('mouseenter', escapeHandler);
+                    fish.addEventListener('touchstart', escapeHandler, { passive: false });
+                    
+                    container.appendChild(fish);
+                    fishElements.push(fish);
+                }
+            }
+
+            // make all fish move continuously every 2.2 seconds
+            let continuousMoveInterval;
+            function startContinuousMovement() {
+                continuousMoveInterval = setInterval(() => {
+                    // move each fish to a new random position
+                    fishElements.forEach(fish => {
+                        moveFishContinuously(fish);
+                    });
+                }, 2200); // all 4 fish drift together every 2.2 seconds -> constant motion
+            }
+
+            // also reposition all fish on resize/orientation change
+            function repositionAllOnResize() {
+                fishElements.forEach(fish => {
+                    const newPos = getRandomFishPosition(fish);
+                    fish.style.left = newPos.left + 'px';
+                    fish.style.top = newPos.top + 'px';
+                    fish.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+                });
+            }
+
+            window.addEventListener('load', () => {
+                createFish();
+                startContinuousMovement();
+            });
+            window.addEventListener('resize', () => {
+                repositionAllOnResize();
+            });
+            window.addEventListener('orientationchange', () => {
+                setTimeout(() => {
+                    repositionAllOnResize();
+                }, 100);
+            });
+        })();
+    </script>
+</body>
+</html>
